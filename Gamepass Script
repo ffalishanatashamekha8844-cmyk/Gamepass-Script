@@ -1,0 +1,30 @@
+-- LocalScript (in StarterGui > ScreenGui > Button)
+
+local MarketplaceService = game:GetService("MarketplaceService")
+local player = game.Players.LocalPlayer
+local gamePassId = 12345678 -- Replace with your Game Pass ID [1, 9]
+
+script.Parent.MouseButton1Click:Connect(function()
+    MarketplaceService:PromptGamePassPurchase(player, gamePassId) -- [1]
+end)
+-- Script (in ServerScriptService)
+
+local MarketplaceService = game:GetService("MarketplaceService")
+local ServerStorage = game:GetService("ServerStorage") -- Or wherever your tool is
+
+local gamePassId = 12345678 -- Replace with your Game Pass ID [9]
+
+local function grantPassBenefits(player)
+    local userId = player.UserId -- [9]
+    if MarketplaceService:UserOwnsGamePassAsync(userId, gamePassId) then -- [9]
+        print(player.Name .. " owns the game pass!") -- [9]
+        local toolToGive = ServerStorage.GravityCoil -- Assuming your tool is in ServerStorage [3]
+        toolToGive:Clone().Parent = player.StarterPack -- [3]
+    else
+        print(player.Name .. " does not own the game pass.") -- [9]
+    end
+end
+
+-- You would typically call this function in an event for when a player joins or purchases the pass.
+-- For example, if the user clicks a button and successfully purchases the pass,
+-- you could fire a RemoteEvent to the server and call this function.
